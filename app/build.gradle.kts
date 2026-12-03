@@ -85,6 +85,7 @@ android {
 
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName(if (qaSigning) "shared" else "release")
+            applicationIdSuffix = ".diag"
         }
         create("playStore") {
             initWith(getByName("release"))

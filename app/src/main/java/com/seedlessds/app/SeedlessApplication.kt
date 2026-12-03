@@ -7,6 +7,11 @@ import com.seedlessds.app.ra.RetroAchievements
 class SeedlessApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        val current = if (android.os.Build.VERSION.SDK_INT >= 28) getProcessName() else
+            (getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager).runningAppProcesses
+                ?.find { it.pid == android.os.Process.myPid() }?.processName
+        if (current == "$packageName:diag") return
+        DiagActivity.record(this)
         PathCache.setAppContext(applicationContext)
         AppLog.installCrashHandler()
         val process = if (android.os.Build.VERSION.SDK_INT >= 28) getProcessName() else

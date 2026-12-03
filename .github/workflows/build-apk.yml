@@ -2,7 +2,7 @@ name: Build APK (arm64)
 
 on:
   push:
-    branches: [claude/build-apk-arm64, main]
+    branches: [claude/build-apk-arm64, claude/diagnosa-crash, main]
   workflow_dispatch:
 
 permissions:
@@ -44,7 +44,15 @@ jobs:
           sha256sum out/SeedlessDS-arm64.apk
 
       - uses: actions/upload-artifact@v6
+        id: apk
         with:
           name: SeedlessDS-arm64-apk
           path: out/SeedlessDS-arm64.apk
           if-no-files-found: error
+
+      - name: Check for APIs missing on old Android
+        continue-on-error: true
+        run: |
+          bash ./gradlew lintRelease -PqaSigning=true --no-daemon || true
+          grep -hE "\[(NewApi|InlinedApi|NewerVersionAvailable)\]" app/build/reports/lint-results-release.txt app/build/intermediates/lint_intermediate_text_report/release/*/*.txt 2>/dev/null | grep "NewApi" | sort -u | head -80 || true
+          find app/build -name 'lint-results*' | head
