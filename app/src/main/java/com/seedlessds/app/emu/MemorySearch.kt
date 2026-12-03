@@ -22,6 +22,8 @@ class MemorySearch(private val readRam: (ByteArray) -> Boolean) {
     }
 
     private var snapshot: ByteArray? = null
+    /** The scan before [snapshot], so results can show what a value changed from. */
+    private var earlier: ByteArray? = null
     private val candidates = LinkedHashMap<Width, BitSet>()
 
     val active: Boolean get() = snapshot != null
@@ -29,6 +31,7 @@ class MemorySearch(private val readRam: (ByteArray) -> Boolean) {
     @Synchronized
     fun reset() {
         snapshot = null
+        earlier = null
         candidates.clear()
     }
 
@@ -47,6 +50,7 @@ class MemorySearch(private val readRam: (ByteArray) -> Boolean) {
             candidates[width] = set
         }
         snapshot = now
+        earlier = null
         return true
     }
 
@@ -74,6 +78,7 @@ class MemorySearch(private val readRam: (ByteArray) -> Boolean) {
                 i = set.nextSetBit(i + 1)
             }
         }
+        earlier = before
         snapshot = now
         return true
     }
@@ -95,7 +100,7 @@ class MemorySearch(private val readRam: (ByteArray) -> Boolean) {
     /** The first [limit] matching addresses, with current values. */
     @Synchronized
     fun results(limit: Int): List<Hit> {
-        val before = snapshot ?: return emptyList()
+        val before = earlier ?: snapshot ?: return emptyList()
         val now = ByteArray(RAM_SIZE)
         if (!readRam(now)) return emptyList()
         val offsets = java.util.TreeSet<Int>()
