@@ -17,14 +17,18 @@ private fun variableFont(resId: Int, weight: FontWeight) = Font(
     variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
 )
 
-val SpaceGrotesk = FontFamily(
+// Android 7.x (seen on MIUI, API 25) crashes with "Could not load font" on these
+// variable fonts, and weight variations need API 26 anyway: use the system font there.
+private val bundledFonts = android.os.Build.VERSION.SDK_INT >= 26
+
+val SpaceGrotesk: FontFamily = if (!bundledFonts) FontFamily.SansSerif else FontFamily(
     variableFont(R.font.space_grotesk, FontWeight.Normal),
     variableFont(R.font.space_grotesk, FontWeight.Medium),
     variableFont(R.font.space_grotesk, FontWeight.SemiBold),
     variableFont(R.font.space_grotesk, FontWeight.Bold),
 )
 
-val Manrope = FontFamily(
+val Manrope: FontFamily = if (!bundledFonts) FontFamily.SansSerif else FontFamily(
     variableFont(R.font.manrope, FontWeight.Normal),
     variableFont(R.font.manrope, FontWeight.Medium),
     variableFont(R.font.manrope, FontWeight.SemiBold),
