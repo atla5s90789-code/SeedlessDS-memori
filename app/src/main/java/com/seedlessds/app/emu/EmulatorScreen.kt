@@ -123,6 +123,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.material.icons.rounded.OpenWith
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
@@ -130,7 +131,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
-private enum class Overlay { NONE, MENU, SETTINGS, SETTINGS_GAME, STATE_SAVE, STATE_LOAD, CHEATS, KEYMAP, MAPPING_INFO, SYSTEM_TOOLS, HELP, ACHIEVEMENTS, LEADERBOARDS, PRESETS }
+private enum class Overlay { NONE, MENU, SETTINGS, SETTINGS_GAME, STATE_SAVE, STATE_LOAD, CHEATS, KEYMAP, MAPPING_INFO, SYSTEM_TOOLS, HELP, ACHIEVEMENTS, LEADERBOARDS, PRESETS, MEMORY_SEARCH }
 
 @Composable
 fun EmulatorScreen(
@@ -399,6 +400,7 @@ fun EmulatorScreen(
                 onLoadState = { overlay = Overlay.STATE_LOAD },
                 onReset = { onReset(); overlay = Overlay.NONE },
                 onCheats = { overlay = Overlay.CHEATS },
+                onMemorySearch = { overlay = Overlay.MEMORY_SEARCH },
                 onSettings = { overlay = Overlay.SETTINGS },
                 onGameSettings = { overlay = Overlay.SETTINGS_GAME },
                 onEditControls = { editingControls = true; overlay = Overlay.NONE },
@@ -488,6 +490,9 @@ fun EmulatorScreen(
             }
             Overlay.CHEATS -> Surface(Modifier.fillMaxSize()) {
                 CheatsScreen { overlay = Overlay.MENU }
+            }
+            Overlay.MEMORY_SEARCH -> Surface(Modifier.fillMaxSize()) {
+                MemorySearchScreen { overlay = Overlay.MENU }
             }
             Overlay.NONE -> {}
         }
@@ -695,6 +700,7 @@ private fun GameMenu(
     onLoadState: () -> Unit,
     onReset: () -> Unit,
     onCheats: () -> Unit,
+    onMemorySearch: () -> Unit,
     onSettings: () -> Unit,
     onGameSettings: () -> Unit,
     onEditControls: () -> Unit,
@@ -733,6 +739,8 @@ private fun GameMenu(
         add(MenuOption(Icons.Rounded.Save, uiContext.getString(R.string.common_save_state), onSaveState))
         add(MenuOption(Icons.Rounded.FolderOpen, uiContext.getString(R.string.common_load_state), onLoadState))
         add(MenuOption(Icons.Rounded.Bolt, uiContext.getString(R.string.common_cheats), onCheats))
+        // Editing memory would desynchronise linked players.
+        if (!MultiplayerSession.active) add(MenuOption(Icons.Rounded.Search, uiContext.getString(R.string.memory_search), onMemorySearch))
         if (achievementsEnabled) add(MenuOption(Icons.Rounded.EmojiEvents, uiContext.getString(R.string.common_achievements), onAchievements))
         if (leaderboardsEnabled) add(MenuOption(Icons.Rounded.Leaderboard, uiContext.getString(R.string.common_leaderboards), onLeaderboards))
         add(MenuOption(Icons.Rounded.Edit, uiContext.getString(R.string.menu_edit_controls), onEditControls))

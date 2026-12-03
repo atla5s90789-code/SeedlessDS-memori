@@ -10,6 +10,8 @@ object SeedlessBridge {
 
     @JvmStatic external fun readMemory(dsAddress: Long, out: ByteArray, len: Int): Int
 
+    @JvmStatic external fun writeMemory(dsAddress: Long, data: ByteArray, len: Int): Int
+
     @JvmStatic external fun resetMemory()
 
     @JvmStatic external fun dumpFramebuffer(): Int

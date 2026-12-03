@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memory_search">"内存搜索"</string>
+    <string name="memory_not_started">"尚未开始搜索"</string>
+    <string name="memory_results">"%1$d 个结果"</string>
+    <string name="memory_showing">"前 %1$d 个结果"</string>
+    <string name="memory_value">"数值"</string>
+    <string name="memory_auto">"自动"</string>
+    <string name="memory_search_value">"搜索此数值"</string>
+    <string name="memory_search_unknown">"不知道数值"</string>
+    <string name="memory_equal">"现在等于上面的数值"</string>
+    <string name="memory_changed">"已改变"</string>
+    <string name="memory_unchanged">"未改变"</string>
+    <string name="memory_increased">"增加了"</string>
+    <string name="memory_decreased">"减少了"</string>
+    <string name="memory_new_search">"重新搜索"</string>
+    <string name="memory_unavailable">"无法读取游戏内存"</string>
+    <string name="memory_help">"先搜索，继续游戏直到数值变化，再回来筛选。重复直到结果很少，然后点按一项进行修改。"</string>
+    <string name="memory_frozen">"已锁定的数值"</string>
+    <string name="memory_new_value">"新数值"</string>
+    <string name="memory_max">"最大值：%1$s"</string>
+    <string name="memory_freeze">"锁定此数值"</string>
+    <string name="memory_apply">"应用"</string>
+    <string name="memory_cancel">"取消"</string>
+</resources>

@@ -72,6 +72,18 @@ Java_com_seedlessds_app_SeedlessBridge_readMemory(JNIEnv *env, jclass clazz,
     return len;
 }
 
+JNIEXPORT jint JNICALL
+Java_com_seedlessds_app_SeedlessBridge_writeMemory(JNIEnv *env, jclass clazz,
+                                                 jlong ds_address, jbyteArray data, jint len) {
+    (void) clazz;
+    uint8_t *ram = ra_resolve_main_ram();
+    if (!ram || ds_address < 0 || ds_address >= (jlong) RA_MAINRAM_SIZE) return 0;
+    if (len <= 0 || len > (*env)->GetArrayLength(env, data) ||
+        (jlong) len > (jlong) RA_MAINRAM_SIZE - ds_address) return 0;
+    (*env)->GetByteArrayRegion(env, data, 0, len, (jbyte *) (ram + ds_address));
+    return len;
+}
+
 
 #include <android/hardware_buffer.h>
 #include <math.h>

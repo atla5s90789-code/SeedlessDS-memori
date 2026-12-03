@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memory_search">"Memory search"</string>
+    <string name="memory_not_started">"Search not started"</string>
+    <string name="memory_results">"%1$d results"</string>
+    <string name="memory_showing">"First %1$d results"</string>
+    <string name="memory_value">"Value"</string>
+    <string name="memory_auto">"Auto"</string>
+    <string name="memory_search_value">"Search this value"</string>
+    <string name="memory_search_unknown">"I don\'t know the value"</string>
+    <string name="memory_equal">"Now equals the value above"</string>
+    <string name="memory_changed">"Changed"</string>
+    <string name="memory_unchanged">"Unchanged"</string>
+    <string name="memory_increased">"Increased"</string>
+    <string name="memory_decreased">"Decreased"</string>
+    <string name="memory_new_search">"New search"</string>
+    <string name="memory_unavailable">"Game memory is not available"</string>
+    <string name="memory_help">"Search, resume the game until the number changes, then come back and filter. Repeat until few results remain, then tap one to change it."</string>
+    <string name="memory_frozen">"Locked values"</string>
+    <string name="memory_new_value">"New value"</string>
+    <string name="memory_max">"Maximum: %1$s"</string>
+    <string name="memory_freeze">"Lock this value"</string>
+    <string name="memory_apply">"Apply"</string>
+    <string name="memory_cancel">"Cancel"</string>
+</resources>

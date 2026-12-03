@@ -31,6 +31,9 @@ jobs:
 
       # Release build (optimized, important for Snapdragon 625), signed with the
       # repository debug key so it can be installed directly.
+      - name: Unit tests
+        run: bash ./gradlew testReleaseUnitTest -PqaSigning=true --no-daemon
+
       - name: Build APK
         run: bash ./gradlew assembleRelease -PqaSigning=true --no-daemon --stacktrace
 

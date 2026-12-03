@@ -437,6 +437,7 @@ open class EmulatorActivity : ComponentActivity() {
                 SeedlessCore.firmwareUser(cfg.firmwareNick, cfg.firmwarePacked())
                 SeedlessCore.autosaveInterval(if (firmwareBoot) 0 else cfg.autosaveInterval())
                 SeedlessCore.audioVolume(if (phantom != null && !appForeground) 0 else cfg.volume * 10)
+                MemoryTools.reset()
                 com.seedlessds.app.SeedlessBridge.resetMemory()
                 SeedlessCore.setEarlyInputPacing(glView.lowLatency)
                 RuntimeControl.beforeLoad()
@@ -746,6 +747,7 @@ open class EmulatorActivity : ComponentActivity() {
         val rumble = rumbleThread
         stopRumblePoll()
         stopCpuLoad()
+        MemoryTools.reset()
         if (phantom == null) com.seedlessds.app.ra.RetroAchievements.unloadGame()
         cancelResumeNotification()
         extDisplay?.stop()

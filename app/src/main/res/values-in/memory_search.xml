@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memory_search">"Pencarian memori"</string>
+    <string name="memory_not_started">"Belum mulai mencari"</string>
+    <string name="memory_results">"%1$d hasil"</string>
+    <string name="memory_showing">"%1$d hasil pertama"</string>
+    <string name="memory_value">"Angka"</string>
+    <string name="memory_auto">"Otomatis"</string>
+    <string name="memory_search_value">"Cari angka ini"</string>
+    <string name="memory_search_unknown">"Angkanya tidak diketahui"</string>
+    <string name="memory_equal">"Sekarang sama dengan angka di atas"</string>
+    <string name="memory_changed">"Berubah"</string>
+    <string name="memory_unchanged">"Tetap"</string>
+    <string name="memory_increased">"Naik"</string>
+    <string name="memory_decreased">"Turun"</string>
+    <string name="memory_new_search">"Cari baru"</string>
+    <string name="memory_unavailable">"Memori game tidak tersedia"</string>
+    <string name="memory_help">"Cari, lanjutkan game sampai angkanya berubah, lalu kembali dan saring. Ulangi sampai hasilnya sedikit, lalu ketuk satu untuk mengubahnya."</string>
+    <string name="memory_frozen">"Nilai terkunci"</string>
+    <string name="memory_new_value">"Angka baru"</string>
+    <string name="memory_max">"Maksimal: %1$s"</string>
+    <string name="memory_freeze">"Kunci angka ini"</string>
+    <string name="memory_apply">"Terapkan"</string>
+    <string name="memory_cancel">"Batal"</string>
+</resources>
