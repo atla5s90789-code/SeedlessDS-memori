@@ -22,4 +22,9 @@
     <string name="memory_freeze">"锁定此数值"</string>
     <string name="memory_apply">"应用"</string>
     <string name="memory_cancel">"取消"</string>
+    <string name="memory_cheat_name">"金手指名称"</string>
+    <string name="memory_save_cheat">"保存为金手指"</string>
+    <string name="memory_cheat_saved">"已保存到金手指的自定义标签页"</string>
+    <string name="memory_cheat_exists">"该金手指已存在"</string>
+    <string name="memory_cheat_failed">"无法保存金手指"</string>
 </resources>

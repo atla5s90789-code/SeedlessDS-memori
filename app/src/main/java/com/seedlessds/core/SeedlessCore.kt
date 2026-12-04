@@ -101,6 +101,7 @@ object SeedlessCore {
                                            enabled: Boolean): Int
     @JvmStatic external fun cheatFindCustom(codes: IntArray, words: Int): Int
     @JvmStatic external fun cheatRemoveCustom(index: Int)
+    @JvmStatic external fun cheatRenameCustom(index: Int, name: String): Boolean
     @JvmStatic external fun cheatCustomCount(): Int
     @JvmStatic external fun cheatCustomData(index: Int): IntArray
     @JvmStatic external fun cheatCustomName(index: Int): ByteArray

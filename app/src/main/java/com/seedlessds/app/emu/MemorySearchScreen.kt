@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -33,6 +35,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.seedlessds.app.R
+import com.seedlessds.core.SeedlessCore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,6 +59,7 @@ fun MemorySearchScreen(onBack: () -> Unit) {
     var failed by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
     var target by remember { mutableStateOf<Target?>(null) }
+    var notice by remember { mutableStateOf<Int?>(null) }
     // Result count and first matches; computed in the background with each scan.
     var state by remember { mutableStateOf<Pair<Int, List<MemorySearch.Hit>>?>(null) }
     BackHandler { onBack() }
@@ -142,6 +146,7 @@ fun MemorySearchScreen(onBack: () -> Unit) {
                     }
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                     if (failed) Text(stringResource(R.string.memory_unavailable), color = colors.red)
+                    notice?.let { Text(stringResource(it), color = colors.green) }
                     Text(stringResource(R.string.memory_help), color = colors.text3, fontSize = 11.sp)
                 }
             }
@@ -171,7 +176,26 @@ fun MemorySearchScreen(onBack: () -> Unit) {
     }
 
     target?.let { current ->
-        EditDialog(current, onDismiss = { target = null }) { newValue, width, keep ->
+        EditDialog(
+            current,
+            onDismiss = { target = null },
+            onSaveCheat = { name, newValue, width ->
+                val codes = CheatCode.write(current.offset, width, newValue)
+                notice = if (SeedlessCore.cheatFindCustom(codes, codes.size) >= 0) {
+                    R.string.memory_cheat_exists
+                } else when (SeedlessCore.cheatAddCustom(name, codes, codes.size, true)) {
+                    0 -> {
+                        // The cheat now keeps the value; a lock would fight it when switched off.
+                        MemoryTools.unfreeze(current.offset)
+                        R.string.memory_cheat_saved
+                    }
+                    else -> R.string.memory_cheat_failed
+                }
+                target = null
+                run { true }
+            },
+        ) { newValue, width, keep ->
+            notice = null
             MemoryTools.unfreeze(current.offset)
             failed = !MemoryTools.write(current.offset, width, newValue)
             if (keep && !failed) MemoryTools.freeze(current.offset, width, newValue)
@@ -196,7 +220,13 @@ private fun MemoryRow(address: String, value: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun EditDialog(target: Target, onDismiss: () -> Unit, onApply: (Long, MemorySearch.Width, Boolean) -> Unit) {
+private fun EditDialog(
+    target: Target,
+    onDismiss: () -> Unit,
+    onSaveCheat: (String, Long, MemorySearch.Width) -> Unit,
+    onApply: (Long, MemorySearch.Width, Boolean) -> Unit,
+) {
+    var name by remember { mutableStateOf("Cheat ${address(target.offset)}") }
     var text by remember { mutableStateOf(target.value.toString()) }
     var keep by remember { mutableStateOf(target.frozen) }
     val value = parseValue(text)
@@ -205,7 +235,8 @@ private fun EditDialog(target: Target, onDismiss: () -> Unit, onApply: (Long, Me
         onDismissRequest = onDismiss,
         title = { Text(address(target.offset)) },
         text = {
-            Column {
+            // Scrollable so every control stays reachable in landscape.
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { input -> text = input.filter(Char::isDigit).take(10) },
@@ -219,6 +250,17 @@ private fun EditDialog(target: Target, onDismiss: () -> Unit, onApply: (Long, Me
                     Checkbox(checked = keep, onCheckedChange = { keep = it })
                     Text(stringResource(R.string.memory_freeze))
                 }
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { input -> name = input.take(60) },
+                    label = { Text(stringResource(R.string.memory_cheat_name)) },
+                    singleLine = true,
+                )
+                OutlinedButton(
+                    onClick = { onSaveCheat(CheatCode.cleanName(name), value!!, width!!) },
+                    enabled = width != null && CheatCode.cleanName(name).isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                ) { Text(stringResource(R.string.memory_save_cheat)) }
             }
         },
         confirmButton = {

@@ -438,11 +438,17 @@ private fun CheatEditorScreen(editIdx: Int, onDone: () -> Unit, onBack: () -> Un
     androidx.activity.compose.BackHandler { onBack() }
 
     fun save() {
-        if (!isNew) { SeedlessCore.cheatSetCustomEnabled(editIdx, enabled); onDone(); return }
+        if (!isNew) {
+            val renamed = CheatCode.cleanName(name)
+            if (renamed.isNotEmpty() && renamed != jstr(SeedlessCore.cheatCustomName(editIdx)) &&
+                !SeedlessCore.cheatRenameCustom(editIdx, renamed)
+            ) { error = uiContext.getString(R.string.cheats_couldn_t_save_the_cheat); return }
+            SeedlessCore.cheatSetCustomEnabled(editIdx, enabled); onDone(); return
+        }
         try {
             val codes = parseCheatCode(code)
             if (SeedlessCore.cheatFindCustom(codes, codes.size) >= 0) { error = uiContext.getString(R.string.cheats_that_cheat_already_exists); return }
-            when (SeedlessCore.cheatAddCustom(name, codes, codes.size, enabled)) {
+            when (SeedlessCore.cheatAddCustom(CheatCode.cleanName(name), codes, codes.size, enabled)) {
                 0 -> onDone()
                 1 -> error = uiContext.getString(R.string.cheats_couldn_t_add_the_cheat)
                 2 -> error = uiContext.getString(R.string.cheats_couldn_t_save_the_cheat)
@@ -476,7 +482,7 @@ private fun CheatEditorScreen(editIdx: Int, onDone: () -> Unit, onBack: () -> Un
             Group(uiContext.getString(R.string.cheats_cheat_details))
             OutlinedTextField(
                 value = name, onValueChange = { name = it }, label = { Text(uiContext.getString(R.string.common_name)) },
-                singleLine = true, enabled = isNew, modifier = Modifier.fillMaxWidth()
+                singleLine = true, modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
                 value = code, onValueChange = { code = it },

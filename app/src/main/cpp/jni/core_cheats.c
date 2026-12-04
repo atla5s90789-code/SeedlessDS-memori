@@ -4,6 +4,8 @@
 #include "seedlessds/nds.h"
 
 nds_t *seedless_core(void);
+int app_cheats_repair(void);
+int app_cheat_rename(int index, const char *name);
 
 static jbyteArray bytes_of(JNIEnv *env, const char *text)
 {
@@ -190,6 +192,8 @@ Java_com_seedlessds_core_SeedlessCore_cheatAddCustom(JNIEnv *env, jclass cls, js
                                   enabled != JNI_FALSE);
     (*env)->ReleasePrimitiveArrayCritical(env, codes, data, 0);
     (*env)->ReleaseStringUTFChars(env, name, utf);
+    if (result != NDS_CHEAT_ADD_FAILED && app_cheats_repair() != 0)
+        result = NDS_CHEAT_WRITE_FAILED;
     return (jint)result;
 }
 
@@ -215,6 +219,22 @@ Java_com_seedlessds_core_SeedlessCore_cheatRemoveCustom(JNIEnv *env, jclass cls,
     (void)env;
     (void)cls;
     nds_cheat_remove_custom(seedless_core(), (int)index);
+    app_cheats_repair();
+}
+
+JNIEXPORT jboolean JNICALL
+Java_com_seedlessds_core_SeedlessCore_cheatRenameCustom(JNIEnv *env, jclass cls,
+                                                        jint index, jstring name)
+{
+    const char *utf = (*env)->GetStringUTFChars(env, name, NULL);
+    int result;
+
+    (void)cls;
+    if (utf == NULL)
+        return JNI_FALSE;
+    result = app_cheat_rename((int)index, utf);
+    (*env)->ReleaseStringUTFChars(env, name, utf);
+    return result == 0 ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT void JNICALL

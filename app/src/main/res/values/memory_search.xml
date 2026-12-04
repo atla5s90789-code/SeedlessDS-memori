@@ -22,4 +22,9 @@
     <string name="memory_freeze">"Lock this value"</string>
     <string name="memory_apply">"Apply"</string>
     <string name="memory_cancel">"Cancel"</string>
+    <string name="memory_cheat_name">"Cheat name"</string>
+    <string name="memory_save_cheat">"Save as cheat"</string>
+    <string name="memory_cheat_saved">"Saved to Cheats, Custom tab"</string>
+    <string name="memory_cheat_exists">"That cheat already exists"</string>
+    <string name="memory_cheat_failed">"Could not save the cheat"</string>
 </resources>

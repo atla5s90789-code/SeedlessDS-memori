@@ -22,4 +22,9 @@
     <string name="memory_freeze">"Kunci angka ini"</string>
     <string name="memory_apply">"Terapkan"</string>
     <string name="memory_cancel">"Batal"</string>
+    <string name="memory_cheat_name">"Nama cheat"</string>
+    <string name="memory_save_cheat">"Simpan ke cheat"</string>
+    <string name="memory_cheat_saved">"Tersimpan di Cheat, tab Custom"</string>
+    <string name="memory_cheat_exists">"Cheat itu sudah ada"</string>
+    <string name="memory_cheat_failed">"Cheat gagal disimpan"</string>
 </resources>
